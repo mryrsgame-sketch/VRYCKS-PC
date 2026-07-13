@@ -1,0 +1,584 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>How to Play Free Fire on PC</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght=400;500;600;700;800&family=Poppins:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. ROOT & BASE
+           ========================================================================== */
+        :root {
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC05;
+            --google-green: #34A853;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+        /* ==========================================================================
+           2. PREMIUM RGB GLOW BACKGROUND
+           ========================================================================== */
+        .ambient-glow-container {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; overflow: hidden; background: #ffffff; pointer-events: none;
+        }
+
+        .glow-orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5;
+            animation: orbFloat 15s infinite alternate ease-in-out; will-change: transform;
+        }
+
+        .orb-blue { width: 60vw; height: 60vw; max-width: 500px; max-height: 500px; background: var(--google-blue); top: -10%; left: -10%; animation-duration: 12s; }
+        .orb-red { width: 50vw; height: 50vw; max-width: 400px; max-height: 400px; background: var(--google-red); top: 30%; right: -15%; animation-duration: 16s; animation-delay: -2s; }
+        .orb-yellow { width: 40vw; height: 40vw; max-width: 350px; max-height: 350px; background: var(--google-yellow); bottom: -5%; left: 10%; animation-duration: 14s; animation-delay: -5s; }
+        .orb-green { width: 55vw; height: 55vw; max-width: 450px; max-height: 450px; background: var(--google-green); top: 60%; right: 20%; animation-duration: 18s; animation-delay: -8s; }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -50px) scale(1.1) rotate(10deg); filter: blur(90px); opacity: 0.6; }
+            66% { transform: translate(-20px, 40px) scale(0.95) rotate(-5deg); filter: blur(70px); opacity: 0.4; }
+            100% { transform: translate(-40px, -20px) scale(1.05) rotate(5deg); }
+        }
+
+        /* ==========================================================================
+           3. UI COMPONENTS & ANIMATIONS
+           ========================================================================== */
+        .glass-panel {
+            background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            border-radius: 24px; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:active { transform: scale(0.96); }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1a73e8, #ea4335);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        /* Red Glow for Subscribe Button */
+        .glow-red-btn {
+            background: linear-gradient(135deg, #ea4335, #c5221f);
+            box-shadow: 0 0 20px rgba(234, 67, 53, 0.5);
+            animation: pulseRed 2s infinite;
+        }
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 15px rgba(234, 67, 53, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(234, 67, 53, 0.8), 0 0 10px rgba(234, 67, 53, 0.6); }
+            100% { box-shadow: 0 0 15px rgba(234, 67, 53, 0.5); }
+        }
+
+        /* Up-Down Floating Animation for Images */
+        .floating-img {
+            animation: floatUpDown 4s ease-in-out infinite;
+        }
+        @keyframes floatUpDown {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); box-shadow: 0 15px 25px rgba(0,0,0,0.1); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Scroll Animation Classes */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* View Transition Animation */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .feature-icon {
+            width: 50px; height: 50px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 22px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background RGB Glow -->
+    <div class="ambient-glow-container">
+        <div class="glow-orb orb-blue"></div>
+        <div class="glow-orb orb-red"></div>
+        <div class="glow-orb orb-yellow"></div>
+        <div class="glow-orb orb-green"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 pt-3 pb-2 px-4 transition-transform duration-300">
+        <div class="mx-auto max-w-2xl">
+            <div class="glass-panel px-4 py-2 flex justify-between items-center rounded-full !border-white/60">
+                <div class="flex items-center gap-3">
+                    <!-- Profile Picture / Logo Placeholder with click-to-upload feature for live preview -->
+                    <div onclick="triggerLogoUpload()" class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-md bg-black relative cursor-pointer group" title="Click to upload/test your logo">
+                        <img id="headerLogo" src="1000098294.jpg" onerror="this.src='https://placehold.co/100x100/011627/ffffff?text=Logo'" alt="Profile" class="w-full h-full object-cover">
+                        <!-- Hidden File Input -->
+                        <input type="file" id="logoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                        <!-- Camera Hover Overlay -->
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa-solid fa-camera text-white text-[10px]"></i>
+                        </div>
+                    </div>
+                    <h1 class="text-sm font-black tracking-tight text-gray-900" data-i18n="headerTitle">PC GAMING GUIDE</h1>
+                </div>
+
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full text-xs font-bold transition-colors border border-gray-200 shadow-sm">
+                    <i class="fa-solid fa-language text-blue-500 text-sm"></i>
+                    <span id="langText">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         MAIN VIEW (Home Page)
+         ========================================================================== -->
+    <main id="mainView" class="mx-auto max-w-2xl px-4 pt-28 pb-24 space-y-8 fade-in block">
+        
+        <!-- Hero Section -->
+        <section class="glass-panel p-2 overflow-hidden scroll-animate">
+            <div class="bg-gray-100 aspect-video w-full rounded-[20px] overflow-hidden flex items-center justify-center border border-gray-200 relative">
+                <!-- Main Placeholder Image with Floating Animation -->
+                <img src="https://placehold.co/800x450/4285f4/ffffff?text=Free+Fire+on+PC" alt="Hero Image" class="w-full h-full object-cover floating-img rounded-[20px] absolute">
+            </div>
+            <div class="p-6 text-center">
+                <h2 class="text-2xl md:text-3xl font-black mb-3 leading-tight" data-i18n="heroTitle">
+                    হাউ টু ডাউনলোড <br>
+                    <span class="text-gradient">ফ্রি ফায়ার ইন পিসি</span>
+                </h2>
+                <p class="text-sm text-gray-600 font-medium" data-i18n="heroDesc">
+                    BlueStacks 5 দিয়ে পিসিতে একদম স্মুথলি ফ্রি ফায়ার খেলার এ টু জেড গাইড। নিচে দেওয়া স্টেপগুলো ফলো করুন।
+                </p>
+            </div>
+        </section>
+
+        <!-- Steps Cards Section -->
+        <div class="space-y-4">
+            
+            <!-- First Step -->
+            <div onclick="openStep('step1')" class="glass-panel glass-card p-5 cursor-pointer scroll-animate group">
+                <div class="flex items-center gap-4">
+                    <div class="feature-icon bg-blue-100 text-blue-600 group-hover:scale-110 transition-transform shadow-inner">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-black text-gray-900" data-i18n="step1Title">ফার্স্ট স্টেপ</h4>
+                        <p class="text-xs font-bold text-gray-500 mt-0.5" data-i18n="step1Sub">ডাউনলোড ও সেটআপ গাইড</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-blue-500 transition-colors"></i>
+                </div>
+            </div>
+
+            <!-- Second Step -->
+            <div onclick="openStep('step2')" class="glass-panel glass-card p-5 cursor-pointer scroll-animate group" style="transition-delay: 100ms;">
+                <div class="flex items-center gap-4">
+                    <div class="feature-icon bg-red-100 text-red-500 group-hover:scale-110 transition-transform shadow-inner">
+                        <i class="fa-regular fa-keyboard"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-black text-gray-900" data-i18n="step2Title">সেকেন্ড স্টেপ</h4>
+                        <p class="text-xs font-bold text-gray-500 mt-0.5" data-i18n="step2Sub">প্রো কি-ম্যাপিং (Keymapping)</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-red-500 transition-colors"></i>
+                </div>
+            </div>
+
+            <!-- Third Step -->
+            <div onclick="openStep('step3')" class="glass-panel glass-card p-5 cursor-pointer scroll-animate group" style="transition-delay: 200ms;">
+                <div class="flex items-center gap-4">
+                    <div class="feature-icon bg-yellow-100 text-yellow-600 group-hover:scale-110 transition-transform shadow-inner">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-black text-gray-900" data-i18n="step3Title">থার্ড স্টেপ</h4>
+                        <p class="text-xs font-bold text-gray-500 mt-0.5" data-i18n="step3Sub">মাউস কন্ট্রোল ও টিপস-ট্রিক্স</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-yellow-500 transition-colors"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Profile & Subscribe Section -->
+        <section class="glass-panel p-6 scroll-animate mt-8 border-t-4 border-red-500" style="transition-delay: 300ms;">
+            <div class="text-center mb-5">
+                <h3 class="text-xl font-black text-gray-900" data-i18n="profileTitle">অফিসিয়াল প্রোফাইল</h3>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-4 border border-gray-200 shadow-inner mb-5 space-y-3">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                    <span class="text-xs font-bold text-gray-500"><i class="fa-solid fa-user mr-1"></i> Name</span>
+                    <span class="text-sm font-black text-gray-800">YEADI RAJ</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                    <span class="text-xs font-bold text-gray-500"><i class="fa-brands fa-youtube mr-1"></i> YT Name</span>
+                    <span class="text-sm font-black text-gray-800">MR VRYCKS YR</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-500"><i class="fa-solid fa-id-card mr-1"></i> FF UID</span>
+                    <span class="text-sm font-black text-blue-600">837492847</span> <!-- Placeholder UID -->
+                </div>
+            </div>
+
+            <!-- YouTube Subscribe Glowing Button -->
+            <a href="https://youtube.com/@mrvryksyr?si=NUdN-aHXvrJx4Dza" target="_blank" rel="noopener noreferrer" class="glow-red-btn w-full flex text-center text-white font-black py-4 rounded-xl transition-transform active:scale-[0.98] items-center justify-center gap-3 cursor-pointer">
+                <i class="fa-brands fa-youtube text-2xl"></i>
+                <span data-i18n="subBtn">ইউটিউবে সাবস্ক্রাইব করুন</span>
+            </a>
+        </section>
+
+        <!-- Feedback Trigger Button -->
+        <div class="scroll-animate" style="transition-delay: 400ms;">
+            <div onclick="openFeedback()" class="glass-panel glass-card p-4 cursor-pointer group flex items-center justify-center gap-3 bg-gradient-to-r from-blue-50 to-purple-50">
+                <i class="fa-solid fa-envelope text-blue-500 text-xl group-hover:scale-125 transition-transform"></i>
+                <h4 class="text-md font-bold text-gray-800" data-i18n="feedbackTrigger">কোনো সমস্যা? ফিডব্যাক পাঠান</h4>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+         STEP DETAIL VIEW (Hidden by default)
+         ========================================================================== -->
+    <main id="stepView" class="mx-auto max-w-2xl px-4 pt-28 pb-24 hidden">
+        <button onclick="goBack()" class="glass-panel px-5 py-2.5 mb-6 flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors active:scale-95 shadow-sm">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="backBtn">ব্যাক করুন</span>
+        </button>
+
+        <section class="glass-panel p-2 scroll-animate visible">
+            <div class="bg-gray-100 aspect-video w-full rounded-[20px] overflow-hidden flex items-center justify-center border border-gray-200 relative">
+                <img id="stepImage" src="" alt="Step Image" class="w-full h-full object-cover floating-img rounded-[20px] absolute">
+            </div>
+            <div class="p-6">
+                <h2 id="stepTitle" class="text-2xl font-black mb-6 text-gray-900 border-l-4 border-blue-500 pl-3"></h2>
+                <div id="stepContent" class="space-y-4">
+                    <!-- JS injects here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         FEEDBACK / MESSAGE VIEW (Hidden by default)
+         ========================================================================== -->
+    <main id="feedbackView" class="mx-auto max-w-2xl px-4 pt-28 pb-24 hidden">
+        <button onclick="goBack()" class="glass-panel px-5 py-2.5 mb-6 flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors active:scale-95 shadow-sm">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="backBtn">ব্যাক করুন</span>
+        </button>
+
+        <section class="glass-panel p-6 scroll-animate visible">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-3 shadow-inner">
+                    <i class="fa-solid fa-paper-plane text-2xl text-blue-500"></i>
+                </div>
+                <h2 class="text-2xl font-black text-gray-900" data-i18n="feedbackTitle">ফিডব্যাক পাঠান</h2>
+                <p class="text-xs font-medium text-gray-500 mt-1" data-i18n="feedbackDesc">আপনার যে কোনো সমস্যা বা মতামত আমাদের ইমেইলের মাধ্যমে জানান।</p>
+            </div>
+
+            <form onsubmit="sendFeedbackMail(event)" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-gray-600 uppercase tracking-wide ml-1" data-i18n="formName">আপনার নাম</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="senderName" required class="w-full bg-white/70 border border-gray-200 rounded-xl py-3 pl-10 pr-4 text-sm font-medium text-gray-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder:text-gray-400">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-gray-600 uppercase tracking-wide ml-1" data-i18n="formProblem">আপনার সমস্যা / মেসেজ</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-comment-dots absolute left-4 top-3 text-gray-400 text-sm"></i>
+                        <textarea id="senderMsg" required rows="5" class="w-full bg-white/70 border border-gray-200 rounded-xl py-3 pl-10 pr-4 text-sm font-medium text-gray-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder:text-gray-400 resize-none"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gray-900 hover:bg-black text-white font-bold py-3.5 rounded-xl shadow-lg transition-transform active:scale-[0.98] flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                    <span data-i18n="formBtn">ইমেইল সেন্ড করুন</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC
+         ========================================================================== -->
+    <script>
+        // --- MULTI-LANGUAGE SYSTEM ---
+        let currentLang = 'bn';
+        
+        const dictionary = {
+            'bn': {
+                langBtnText: 'English',
+                headerTitle: 'PC GAMING GUIDE',
+                heroTitle: 'হাউ টু ডাউনলোড <br><span class="text-gradient">ফ্রি ফায়ার ইন পিসি</span>',
+                heroDesc: 'BlueStacks 5 দিয়ে পিসিতে একদম স্মুথলি ফ্রি ফায়ার খেলার এ টু জেড গাইড। নিচে দেওয়া স্টেপগুলো ফলো করুন।',
+                step1Title: 'ফার্স্ট স্টেপ', step1Sub: 'ডাউনলোড ও সেটআপ গাইড',
+                step2Title: 'সেকেন্ড স্টেপ', step2Sub: 'প্রো কি-ম্যাপিং (Keymapping)',
+                step3Title: 'থার্ড স্টেপ', step3Sub: 'মাউস কন্ট্রোল ও টিপস-ট্রিক্স',
+                profileTitle: 'অফিসিয়াল প্রোফাইল',
+                subBtn: 'ইউটিউবে সাবস্ক্রাইব করুন',
+                feedbackTrigger: 'কোনো সমস্যা? ফিডব্যাক পাঠান',
+                backBtn: 'ব্যাক করুন',
+                feedbackTitle: 'ফিডব্যাক পাঠান',
+                feedbackDesc: 'আপনার যে কোনো সমস্যা বা মতামত আমাদের ইমেইলের মাধ্যমে জানান।',
+                formName: 'আপনার নাম', formProblem: 'আপনার সমস্যা / মেসেজ', formBtn: 'ইমেইল সেন্ড করুন',
+                placeholderName: 'আপনার নাম লিখুন', placeholderMsg: 'এখানে বিস্তারিত লিখুন...'
+            },
+            'en': {
+                langBtnText: 'বাংলা',
+                headerTitle: 'PC GAMING GUIDE',
+                heroTitle: 'How to Download <br><span class="text-gradient">Free Fire on PC</span>',
+                heroDesc: 'A to Z guide for playing Free Fire smoothly on PC using BlueStacks 5. Follow the steps below.',
+                step1Title: 'First Step', step1Sub: 'Download & Setup Guide',
+                step2Title: 'Second Step', step2Sub: 'Pro Keymapping Settings',
+                step3Title: 'Third Step', step3Sub: 'Mouse Control & Tips',
+                profileTitle: 'Official Profile',
+                subBtn: 'Subscribe on YouTube',
+                feedbackTrigger: 'Any Issues? Send Feedback',
+                backBtn: 'Go Back',
+                feedbackTitle: 'Send Feedback',
+                feedbackDesc: 'Let us know your problems or suggestions via email.',
+                formName: 'Your Name', formProblem: 'Your Problem / Message', formBtn: 'Send Email',
+                placeholderName: 'Enter your name', placeholderMsg: 'Describe in detail here...'
+            }
+        };
+
+        const stepsData = {
+            'bn': {
+                'step1': {
+                    title: "ফার্স্ট স্টেপ: ডাউনলোড ও সেটআপ", image: "https://placehold.co/800x450/ea4335/ffffff?text=BlueStacks+Download",
+                    parts: [
+                        { num: "পার্ট 1", text: "আপনার পিসির ক্রোম (Chrome) ব্রাউজারে গিয়ে <strong>BlueStacks 5</strong> লিখে সার্চ দিন এবং অফিসিয়াল ওয়েবসাইট থেকে ডাউনলোড করুন।" },
+                        { num: "পার্ট 2", text: "ডাউনলোড করা ফাইলটি ইন্সটল করুন। এরপর ব্লু-স্ট্যাক্স ওপেন করে প্লে-স্টোরে (Play Store) আপনার জিমেইল অ্যাকাউন্ট দিয়ে লগইন করুন।" },
+                        { num: "পার্ট 3", text: "প্লে-স্টোর থেকে <strong>Free Fire</strong> সার্চ করুন এবং ডাউনলোড করে ওপেন করুন। গেমের আপডেট থাকলে তা সম্পূর্ণ হতে দিন।" }
+                    ]
+                },
+                'step2': {
+                    title: "সেকেন্ড স্টেপ: প্রো কি-ম্যাপিং", image: "https://placehold.co/800x450/34a853/ffffff?text=Keymapping+Settings",
+                    parts: [
+                        { num: "পার্ট 1", text: "গেম ওপেন করে সেটিংসে যান এবং <strong>Custom HUD</strong> প্যানেলটি ওপেন করুন।" },
+                        { num: "পার্ট 2", text: "ব্লু-স্ট্যাক্স এর ডানদিকের মেনু থেকে কীবোর্ড আইকনে (Game Controls) ক্লিক করে <strong>Controls Editor</strong> চালু করুন।" },
+                        { num: "পার্ট 3", text: "গ্লু-ওয়াল এর জন্য 'E' বা 'Q', ফায়ার করার জন্য Left Click এবং মুভমেন্ট (WASD) বাটনগুলো আপনার স্ক্রিনের নির্দিষ্ট জায়গায় বসিয়ে সেভ করুন।" }
+                    ]
+                },
+                'step3': {
+                    title: "থার্ড স্টেপ: প্রো টিপস অ্যান্ড ট্রিক্স", image: "https://placehold.co/800x450/fbbc05/ffffff?text=Tips+and+Tricks",
+                    parts: [
+                        { num: "পার্ট 1", text: "হেডশট ভালো মারার জন্য আপনার মাউসের <strong>DPI (800-1200)</strong> এবং গেমের সেনসিটিভিটি (General) অ্যাডজাস্ট করে নিন।" },
+                        { num: "পার্ট 2", text: "পিসিতে খেলার সময় মাউস মাঝে মাঝে আটকে যেতে পারে, তাই <strong>'F1' বাটন</strong> প্রেস করে মাউস কার্সার হাইড ও শো করার প্র্যাকটিস করুন।" },
+                        { num: "পার্ট 3", text: "দ্রুত 360 ডিগ্রি গ্লু-ওয়াল মারার জন্য ব্লু-স্ট্যাক্স এর ম্যাক্রো (Macro) ফিচার অথবা কাস্টম সেনসিটিভিটির 'Tweaks' সেটিং ব্যবহার করতে পারেন।" }
+                    ]
+                }
+            },
+            'en': {
+                'step1': {
+                    title: "First Step: Download & Setup", image: "https://placehold.co/800x450/ea4335/ffffff?text=BlueStacks+Download",
+                    parts: [
+                        { num: "Part 1", text: "Open Chrome on your PC, search for <strong>BlueStacks 5</strong>, and download it from the official website." },
+                        { num: "Part 2", text: "Install the downloaded file. Open BlueStacks and login to the Play Store using your Gmail account." },
+                        { num: "Part 3", text: "Search for <strong>Free Fire</strong> in the Play Store, download, and open it. Let any in-game updates finish." }
+                    ]
+                },
+                'step2': {
+                    title: "Second Step: Pro Keymapping", image: "https://placehold.co/800x450/34a853/ffffff?text=Keymapping+Settings",
+                    parts: [
+                        { num: "Part 1", text: "Open the game, go to settings, and open the <strong>Custom HUD</strong> panel." },
+                        { num: "Part 2", text: "Click the keyboard icon (Game Controls) from the BlueStacks right menu and start the <strong>Controls Editor</strong>." },
+                        { num: "Part 3", text: "Assign 'E' or 'Q' for Gloo Wall, Left Click for fire, and WASD for movement in their specific places, then save." }
+                    ]
+                },
+                'step3': {
+                    title: "Third Step: Pro Tips & Tricks", image: "https://placehold.co/800x450/fbbc05/ffffff?text=Tips+and+Tricks",
+                    parts: [
+                        { num: "Part 1", text: "To hit good headshots, adjust your mouse <strong>DPI (800-1200)</strong> and in-game sensitivity (General)." },
+                        { num: "Part 2", text: "The mouse might occasionally lock up while playing. Practice pressing <strong>'F1'</strong> to hide and show the cursor." },
+                        { num: "Part 3", text: "Use BlueStacks Macro features or custom sensitivity 'Tweaks' settings to deploy 360-degree gloo walls quickly." }
+                    ]
+                }
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'bn' ? 'en' : 'bn';
+            
+            // Update Toggle Button Text
+            document.getElementById('langText').innerText = dictionary[currentLang].langBtnText;
+            
+            // Update all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(dictionary[currentLang][key]) {
+                    el.innerHTML = dictionary[currentLang][key];
+                }
+            });
+
+            // Update form placeholders
+            document.getElementById('senderName').placeholder = dictionary[currentLang].placeholderName;
+            document.getElementById('senderMsg').placeholder = dictionary[currentLang].placeholderMsg;
+
+            // If a step is currently open, refresh its content
+            if(currentActiveStep) {
+                openStep(currentActiveStep, true); // true flag means don't trigger scroll/display changes
+            }
+        }
+
+        // --- VIEW NAVIGATION SYSTEM ---
+        const mainView = document.getElementById('mainView');
+        const stepView = document.getElementById('stepView');
+        const feedbackView = document.getElementById('feedbackView');
+        let currentActiveStep = null;
+
+        function hideAllViews() {
+            mainView.classList.remove('block', 'fade-in'); mainView.classList.add('hidden');
+            stepView.classList.remove('block', 'fade-in'); stepView.classList.add('hidden');
+            feedbackView.classList.remove('block', 'fade-in'); feedbackView.classList.add('hidden');
+        }
+
+        function openStep(stepKey, isRefresh = false) {
+            currentActiveStep = stepKey;
+            const data = stepsData[currentLang][stepKey];
+            
+            // Populate Data
+            document.getElementById('stepImage').src = data.image;
+            document.getElementById('stepTitle').innerText = data.title;
+            
+            const contentContainer = document.getElementById('stepContent');
+            contentContainer.innerHTML = '';
+            
+            data.parts.forEach(part => {
+                const partDiv = document.createElement('div');
+                partDiv.className = "flex gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100 shadow-sm";
+                partDiv.innerHTML = `
+                    <span class="bg-blue-600 text-white text-[10px] font-black px-2 py-1 rounded h-fit shrink-0 mt-0.5">${part.num}</span>
+                    <p class="text-sm font-medium text-gray-700 leading-relaxed">${part.text}</p>
+                `;
+                contentContainer.appendChild(partDiv);
+            });
+
+            if(!isRefresh) {
+                hideAllViews();
+                stepView.classList.remove('hidden'); stepView.classList.add('block', 'fade-in');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function openFeedback() {
+            currentActiveStep = null;
+            hideAllViews();
+            feedbackView.classList.remove('hidden'); feedbackView.classList.add('block', 'fade-in');
+            window.scrollTo(0, 0);
+        }
+
+        function goBack() {
+            currentActiveStep = null;
+            hideAllViews();
+            mainView.classList.remove('hidden'); mainView.classList.add('block', 'fade-in');
+            setTimeout(() => observeElements(), 100); // Re-trigger main view animations
+        }
+
+        // --- EMAIL FEEDBACK SYSTEM ---
+        function sendFeedbackMail(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const msg = document.getElementById('senderMsg').value;
+            
+            const targetEmail = "mryeadiraj@gmail.com";
+            const subject = encodeURIComponent(`Feedback from PC Guide: ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\n\nMessage/Problem:\n${msg}`);
+            
+            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+            
+            // Clear form
+            document.getElementById('senderName').value = '';
+            document.getElementById('senderMsg').value = '';
+        }
+
+        // --- SCROLL ANIMATION LOGIC ---
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // যখন স্ক্রিনে আসবে তখন এনিমেশন হবে
+                        entry.target.classList.add('visible');
+                    } else {
+                        // যখন স্ক্রিন থেকে চলে যাবে তখন ক্লাস রিমুভ করে এনিমেশন রিসেট হবে
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scroll-animate').forEach((el) => {
+                observer.observe(el);
+            });
+        }
+
+        // --- LIVE PREVIEW LOGIC FOR CUSTOM USER IMAGES ---
+        function triggerLogoUpload() {
+            document.getElementById('logoInput').click();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Data = e.target.result;
+                    document.getElementById('headerLogo').src = base64Data;
+                    // Local Storage এ সেভ রাখা হচ্ছে যাতে রিলোড দিলেও চলে না যায়
+                    localStorage.setItem('pc_guide_user_logo', base64Data);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Initialize animations on load
+        window.addEventListener('DOMContentLoaded', () => {
+            // পূর্বে যদি কোনো ইমেজ আপলোড করা থাকে তবে তা লোড করা হবে
+            const savedLogo = localStorage.getItem('pc_guide_user_logo');
+            if (savedLogo) {
+                document.getElementById('headerLogo').src = savedLogo;
+            }
+            
+            observeElements();
+            // Trigger translation logic once to set placeholders initially
+            document.getElementById('senderName').placeholder = dictionary[currentLang].placeholderName;
+            document.getElementById('senderMsg').placeholder = dictionary[currentLang].placeholderMsg;
+        });
+    </script>
+</body>
+</html>
+
+```
